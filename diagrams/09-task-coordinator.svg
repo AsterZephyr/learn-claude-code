@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" font-family="'SF Mono', 'Cascadia Code', monospace" font-size="12">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#475569"/></marker>
+  </defs>
+  <rect width="1100" height="700" fill="#f8fafc" rx="6"/>
+  <text x="550" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Task System &amp; Coordinator Architecture</text>
+
+  <!-- Task Types -->
+  <rect x="30" y="55" width="1040" height="200" rx="8" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1.5"/>
+  <text x="50" y="80" font-size="14" font-weight="bold" fill="#3730a3">7 Task Types</text>
+
+  <rect x="50" y="95" width="180" height="70" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="140" y="115" text-anchor="middle" font-weight="bold" fill="#3730a3">LocalShellTask</text>
+  <text x="140" y="133" text-anchor="middle" font-size="10" fill="#6366f1">Background bash</text>
+  <text x="140" y="148" text-anchor="middle" font-size="10" fill="#6366f1">commands</text>
+
+  <rect x="245" y="95" width="180" height="70" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="335" y="115" text-anchor="middle" font-weight="bold" fill="#3730a3">LocalAgentTask</text>
+  <text x="335" y="133" text-anchor="middle" font-size="10" fill="#6366f1">Forked Claude agent</text>
+  <text x="335" y="148" text-anchor="middle" font-size="10" fill="#6366f1">in-process</text>
+
+  <rect x="440" y="95" width="180" height="70" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="530" y="115" text-anchor="middle" font-weight="bold" fill="#3730a3">RemoteAgentTask</text>
+  <text x="530" y="133" text-anchor="middle" font-size="10" fill="#6366f1">CCR remote session</text>
+  <text x="530" y="148" text-anchor="middle" font-size="10" fill="#6366f1">via bridge</text>
+
+  <rect x="635" y="95" width="190" height="70" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="730" y="115" text-anchor="middle" font-weight="bold" fill="#92400e">InProcessTeammate</text>
+  <text x="730" y="133" text-anchor="middle" font-size="10" fill="#b45309">Swarm participant</text>
+  <text x="730" y="148" text-anchor="middle" font-size="10" fill="#b45309">AsyncLocalStorage</text>
+
+  <rect x="840" y="95" width="210" height="70" rx="6" fill="#fce7f3" stroke="#f9a8d4"/>
+  <text x="945" y="115" text-anchor="middle" font-weight="bold" fill="#9d174d">DreamTask</text>
+  <text x="945" y="133" text-anchor="middle" font-size="10" fill="#be185d">Background ideation</text>
+  <text x="945" y="148" text-anchor="middle" font-size="10" fill="#be185d">3-gate activation</text>
+
+  <!-- Feature-gated tasks -->
+  <rect x="50" y="180" width="250" height="55" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4,3"/>
+  <text x="175" y="200" text-anchor="middle" font-size="11" fill="#475569">LocalWorkflowTask (gated)</text>
+  <text x="175" y="220" text-anchor="middle" font-size="10" fill="#94a3b8">Multi-step workflow execution</text>
+
+  <rect x="320" y="180" width="250" height="55" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4,3"/>
+  <text x="445" y="200" text-anchor="middle" font-size="11" fill="#475569">MonitorMcpTask (gated)</text>
+  <text x="445" y="220" text-anchor="middle" font-size="10" fill="#94a3b8">MCP server monitoring</text>
+
+  <!-- Task Lifecycle -->
+  <rect x="600" y="180" width="450" height="55" rx="6" fill="#d1fae5" stroke="#6ee7b7"/>
+  <text x="620" y="200" font-weight="bold" fill="#065f46">Lifecycle: </text>
+  <text x="720" y="200" font-size="11" fill="#059669">register -> start -> poll -> notify -> cleanup</text>
+  <text x="620" y="220" font-size="10" fill="#059669">Atomic notified flag, TOCTOU-safe eviction, XML notification format</text>
+
+  <!-- Agent Tool (center) -->
+  <rect x="30" y="280" width="520" height="170" rx="8" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="50" y="305" font-size="14" font-weight="bold" fill="#065f46">AgentTool - Subagent Spawning</text>
+
+  <rect x="50" y="320" width="110" height="40" rx="6" fill="white" stroke="#34d399"/>
+  <text x="105" y="345" text-anchor="middle" font-size="11" fill="#065f46">sync</text>
+  <rect x="170" y="320" width="110" height="40" rx="6" fill="white" stroke="#34d399"/>
+  <text x="225" y="345" text-anchor="middle" font-size="11" fill="#065f46">async (bg)</text>
+  <rect x="290" y="320" width="110" height="40" rx="6" fill="white" stroke="#34d399"/>
+  <text x="345" y="345" text-anchor="middle" font-size="11" fill="#065f46">remote</text>
+  <rect x="410" y="320" width="120" height="40" rx="6" fill="white" stroke="#34d399"/>
+  <text x="470" y="345" text-anchor="middle" font-size="11" fill="#065f46">fork (subproc)</text>
+
+  <rect x="50" y="375" width="480" height="60" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="70" y="395" font-size="10" fill="#065f46">Tool filtering: 5-layer pipeline restricts agent capabilities</text>
+  <text x="70" y="413" font-size="10" fill="#065f46">Built-in agent types: planner, architect, code-reviewer, Explore, Plan, etc.</text>
+  <text x="70" y="428" font-size="10" fill="#065f46">Worktree isolation: git worktree add for isolated file changes</text>
+
+  <!-- Coordinator Mode (right) -->
+  <rect x="580" y="280" width="490" height="170" rx="8" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="600" y="305" font-size="14" font-weight="bold" fill="#92400e">Coordinator Mode</text>
+
+  <rect x="600" y="320" width="220" height="35" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="710" y="342" text-anchor="middle" font-size="11" fill="#92400e">1. Research (explore)</text>
+  <rect x="830" y="320" width="220" height="35" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="940" y="342" text-anchor="middle" font-size="11" fill="#92400e">2. Synthesis (understand)</text>
+  <rect x="600" y="365" width="220" height="35" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="710" y="387" text-anchor="middle" font-size="11" fill="#92400e">3. Implementation (code)</text>
+  <rect x="830" y="365" width="220" height="35" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="940" y="387" text-anchor="middle" font-size="11" fill="#92400e">4. Verification (test)</text>
+
+  <text x="600" y="425" font-size="10" fill="#78350f">Principle: "never delegate understanding" - coordinator synthesizes before implementing</text>
+  <text x="600" y="440" font-size="10" fill="#78350f">Activation: build feature flag + CLAUDE_CODE_COORDINATOR env var</text>
+
+  <!-- Swarm System -->
+  <rect x="30" y="475" width="1040" height="200" rx="8" fill="#fce7f3" stroke="#f9a8d4" stroke-width="1.5"/>
+  <text x="50" y="500" font-size="14" font-weight="bold" fill="#9d174d">Swarm System (Multi-Agent Teams)</text>
+
+  <!-- Team structure -->
+  <rect x="50" y="515" width="300" height="75" rx="6" fill="white" stroke="#ec4899"/>
+  <text x="70" y="535" font-weight="bold" fill="#9d174d">TeamFile Data Model</text>
+  <text x="70" y="553" font-size="10" fill="#be185d">teammates: Map&lt;name, {role, cwd, model}&gt;</text>
+  <text x="70" y="568" font-size="10" fill="#be185d">messages: structured queue per teammate</text>
+  <text x="70" y="583" font-size="10" fill="#be185d">Persistent in .claude/team.json</text>
+
+  <!-- Backend types -->
+  <rect x="370" y="515" width="330" height="75" rx="6" fill="white" stroke="#ec4899"/>
+  <text x="390" y="535" font-weight="bold" fill="#9d174d">3 Backends (with fallback)</text>
+  <text x="390" y="555" font-size="11" fill="#be185d">1. tmux (preferred) - separate panes</text>
+  <text x="390" y="572" font-size="11" fill="#be185d">2. iTerm2 (macOS) - native tabs</text>
+  <text x="390" y="587" font-size="11" fill="#be185d">3. InProcess - AsyncLocalStorage isolated</text>
+
+  <!-- Communication -->
+  <rect x="720" y="515" width="330" height="75" rx="6" fill="white" stroke="#ec4899"/>
+  <text x="740" y="535" font-weight="bold" fill="#9d174d">Communication</text>
+  <text x="740" y="555" font-size="11" fill="#be185d">SendMessageTool -> teammate routing</text>
+  <text x="740" y="572" font-size="11" fill="#be185d">shutdown_request / response protocol</text>
+  <text x="740" y="587" font-size="11" fill="#be185d">plan_approval structured messages</text>
+
+  <!-- Tools -->
+  <rect x="50" y="605" width="480" height="50" rx="6" fill="#fdf2f8" stroke="#fbcfe8"/>
+  <text x="70" y="625" font-weight="bold" fill="#9d174d">Swarm Tools:</text>
+  <text x="180" y="625" font-size="11" fill="#be185d">TeamCreateTool | TeamDeleteTool | SendMessageTool</text>
+  <text x="70" y="645" font-size="10" fill="#9d174d">Teams auto-cleanup on session end, color assignment per teammate</text>
+
+  <!-- Task UI note -->
+  <rect x="550" y="605" width="500" height="50" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="570" y="625" font-weight="bold" fill="#334155">Task UI:</text>
+  <text x="650" y="625" font-size="11" fill="#475569">Pill labels, BackgroundTaskStatus component</text>
+  <text x="570" y="645" font-size="10" fill="#64748b">Status icons/colors, 5 detail dialogs, foreground/background switching</text>
+</svg>

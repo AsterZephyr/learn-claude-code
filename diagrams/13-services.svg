@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 650" font-family="'SF Mono', 'Cascadia Code', monospace" font-size="12">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#475569"/></marker>
+  </defs>
+  <rect width="1100" height="650" fill="#f8fafc" rx="6"/>
+  <text x="550" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Services Layer Architecture</text>
+
+  <!-- API Client -->
+  <rect x="30" y="55" width="520" height="170" rx="8" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1.5"/>
+  <text x="50" y="80" font-size="14" font-weight="bold" fill="#3730a3">API Client (Multi-Backend)</text>
+
+  <rect x="50" y="95" width="150" height="55" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="125" y="115" text-anchor="middle" font-weight="bold" fill="#3730a3">Anthropic</text>
+  <text x="125" y="133" text-anchor="middle" font-size="9" fill="#6366f1">Direct API</text>
+  <text x="125" y="145" text-anchor="middle" font-size="9" fill="#6366f1">messages/create</text>
+
+  <rect x="210" y="95" width="150" height="55" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="285" y="115" text-anchor="middle" font-weight="bold" fill="#3730a3">Bedrock</text>
+  <text x="285" y="133" text-anchor="middle" font-size="9" fill="#6366f1">AWS SigV4</text>
+  <text x="285" y="145" text-anchor="middle" font-size="9" fill="#6366f1">converse stream</text>
+
+  <rect x="370" y="95" width="160" height="55" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="450" y="115" text-anchor="middle" font-weight="bold" fill="#3730a3">Vertex AI</text>
+  <text x="450" y="133" text-anchor="middle" font-size="9" fill="#6366f1">Google OAuth</text>
+  <text x="450" y="145" text-anchor="middle" font-size="9" fill="#6366f1">rawPredict</text>
+
+  <rect x="50" y="160" width="480" height="50" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="70" y="180" font-size="10" fill="#4338ca">Unified interface: createMessage(messages, tools, config) => AsyncIterator&lt;StreamEvent&gt;</text>
+  <text x="70" y="198" font-size="10" fill="#4338ca">Retry: exponential backoff with jitter | Rate limit: 429 header parsing | Token counting: per-model</text>
+
+  <!-- Feature Flags -->
+  <rect x="580" y="55" width="490" height="170" rx="8" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="600" y="80" font-size="14" font-weight="bold" fill="#065f46">Feature Flags (GrowthBook)</text>
+
+  <rect x="600" y="95" width="220" height="55" rx="6" fill="white" stroke="#34d399"/>
+  <text x="710" y="115" text-anchor="middle" font-weight="bold" fill="#065f46">3 Gating Levels</text>
+  <text x="610" y="133" font-size="10" fill="#059669">1. Compile-time: bun:bundle</text>
+  <text x="610" y="145" font-size="10" fill="#059669">2. Runtime: GrowthBook SDK</text>
+
+  <rect x="830" y="95" width="220" height="55" rx="6" fill="white" stroke="#34d399"/>
+  <text x="940" y="115" text-anchor="middle" font-weight="bold" fill="#065f46">Config Priority</text>
+  <text x="840" y="133" font-size="10" fill="#059669">3. Env vars override</text>
+  <text x="840" y="145" font-size="10" fill="#059669">Org policy > user setting</text>
+
+  <rect x="600" y="160" width="450" height="50" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="620" y="180" font-size="10" fill="#065f46">SDK init: fetches features.json on startup, caches locally</text>
+  <text x="620" y="198" font-size="10" fill="#065f46">Attributes: orgId, userId, platform, version, model, isInternal</text>
+
+  <!-- Compaction -->
+  <rect x="30" y="245" width="520" height="140" rx="8" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="50" y="270" font-size="14" font-weight="bold" fill="#92400e">5-Layer Compaction Pipeline</text>
+
+  <rect x="50" y="285" width="100" height="30" rx="4" fill="white" stroke="#f59e0b"/>
+  <text x="100" y="305" text-anchor="middle" font-size="10" fill="#92400e">1. Prune</text>
+  <line x1="150" y1="300" x2="165" y2="300" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="165" y="285" width="100" height="30" rx="4" fill="white" stroke="#f59e0b"/>
+  <text x="215" y="305" text-anchor="middle" font-size="10" fill="#92400e">2. Compact</text>
+  <line x1="265" y1="300" x2="280" y2="300" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="280" y="285" width="100" height="30" rx="4" fill="white" stroke="#f59e0b"/>
+  <text x="330" y="305" text-anchor="middle" font-size="10" fill="#92400e">3. Summarize</text>
+  <line x1="380" y1="300" x2="395" y2="300" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="395" y="285" width="70" height="30" rx="4" fill="white" stroke="#f59e0b"/>
+  <text x="430" y="305" text-anchor="middle" font-size="10" fill="#92400e">4. Trim</text>
+  <line x1="465" y1="300" x2="478" y2="300" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="478" y="285" width="60" height="30" rx="4" fill="white" stroke="#f59e0b"/>
+  <text x="508" y="305" text-anchor="middle" font-size="10" fill="#92400e">5. Drop</text>
+
+  <rect x="50" y="325" width="480" height="45" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="70" y="345" font-size="10" fill="#78350f">Trigger: context window usage > 80% threshold</text>
+  <text x="70" y="362" font-size="10" fill="#78350f">Sonnet sideQuery for summarization, preserves system messages + recent turns</text>
+
+  <!-- LSP -->
+  <rect x="580" y="245" width="490" height="140" rx="8" fill="#f3e8ff" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="600" y="270" font-size="14" font-weight="bold" fill="#6b21a8">LSP Integration</text>
+
+  <rect x="600" y="285" width="220" height="85" rx="6" fill="white" stroke="#a855f7"/>
+  <text x="620" y="305" font-weight="bold" fill="#6b21a8">Operations</text>
+  <text x="620" y="323" font-size="10" fill="#7c3aed">goToDefinition, findReferences</text>
+  <text x="620" y="338" font-size="10" fill="#7c3aed">hover, documentSymbol</text>
+  <text x="620" y="353" font-size="10" fill="#7c3aed">callHierarchy (in/out)</text>
+
+  <rect x="830" y="285" width="220" height="85" rx="6" fill="white" stroke="#a855f7"/>
+  <text x="850" y="305" font-weight="bold" fill="#6b21a8">Architecture</text>
+  <text x="850" y="323" font-size="10" fill="#7c3aed">JSON-RPC over stdio</text>
+  <text x="850" y="338" font-size="10" fill="#7c3aed">Auto-detect by file type</text>
+  <text x="850" y="353" font-size="10" fill="#7c3aed">Lazy spawn, reuse conn</text>
+
+  <!-- OAuth & Analytics -->
+  <rect x="30" y="405" width="520" height="110" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="50" y="430" font-size="14" font-weight="bold" fill="#991b1b">OAuth &amp; Authentication</text>
+
+  <rect x="50" y="445" width="230" height="55" rx="6" fill="white" stroke="#f87171"/>
+  <text x="165" y="465" text-anchor="middle" font-weight="bold" fill="#991b1b">OAuth PKCE Flow</text>
+  <text x="60" y="483" font-size="10" fill="#b91c1c">Localhost callback server</text>
+  <text x="60" y="496" font-size="10" fill="#b91c1c">Token refresh + keychain store</text>
+
+  <rect x="295" y="445" width="235" height="55" rx="6" fill="white" stroke="#f87171"/>
+  <text x="412" y="465" text-anchor="middle" font-weight="bold" fill="#991b1b">API Key Management</text>
+  <text x="305" y="483" font-size="10" fill="#b91c1c">Env var > config file > keychain</text>
+  <text x="305" y="496" font-size="10" fill="#b91c1c">Validation on startup</text>
+
+  <!-- Analytics -->
+  <rect x="580" y="405" width="490" height="110" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="600" y="430" font-size="14" font-weight="bold" fill="#334155">Analytics &amp; Telemetry</text>
+
+  <rect x="600" y="445" width="220" height="55" rx="6" fill="white" stroke="#94a3b8"/>
+  <text x="710" y="465" text-anchor="middle" font-weight="bold" fill="#334155">Event Pipeline</text>
+  <text x="610" y="483" font-size="10" fill="#475569">Batch queue, flush on idle</text>
+  <text x="610" y="496" font-size="10" fill="#475569">Sentry for errors</text>
+
+  <rect x="830" y="445" width="220" height="55" rx="6" fill="white" stroke="#94a3b8"/>
+  <text x="940" y="465" text-anchor="middle" font-weight="bold" fill="#334155">Privacy Controls</text>
+  <text x="840" y="483" font-size="10" fill="#475569">Opt-out via settings</text>
+  <text x="840" y="496" font-size="10" fill="#475569">No PII in telemetry</text>
+
+  <!-- Cost Tracking -->
+  <rect x="30" y="535" width="1040" height="95" rx="8" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="50" y="560" font-size="14" font-weight="bold" fill="#065f46">Cost &amp; Token Tracking</text>
+
+  <rect x="50" y="575" width="300" height="40" rx="6" fill="white" stroke="#34d399"/>
+  <text x="200" y="600" text-anchor="middle" font-size="11" fill="#065f46">Per-model pricing table (input/output/cache)</text>
+
+  <rect x="370" y="575" width="300" height="40" rx="6" fill="white" stroke="#34d399"/>
+  <text x="520" y="600" text-anchor="middle" font-size="11" fill="#065f46">Session accumulator: tokens + cost + latency</text>
+
+  <rect x="690" y="575" width="360" height="40" rx="6" fill="white" stroke="#34d399"/>
+  <text x="870" y="600" text-anchor="middle" font-size="11" fill="#065f46">StatusLine display: model | mode | $cost | tokens</text>
+</svg>

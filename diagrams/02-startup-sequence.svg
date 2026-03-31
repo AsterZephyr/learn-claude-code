@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1000" font-family="'SF Mono', 'Cascadia Code', monospace" font-size="12">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#475569"/></marker>
+    <marker id="ab" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#3b82f6"/></marker>
+    <marker id="ag" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#16a34a"/></marker>
+  </defs>
+  <rect width="1100" height="1000" fill="#f8fafc" rx="6"/>
+  <text x="550" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Startup &amp; Initialization Sequence</text>
+
+  <!-- Timeline -->
+  <line x1="100" y1="60" x2="100" y2="960" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Phase labels -->
+  <g font-size="10" fill="#94a3b8">
+    <text x="60" y="80" text-anchor="end">T=0ms</text>
+    <text x="60" y="160" text-anchor="end">T~5ms</text>
+    <text x="60" y="270" text-anchor="end">T~20ms</text>
+    <text x="60" y="400" text-anchor="end">T~50ms</text>
+    <text x="60" y="530" text-anchor="end">T~100ms</text>
+    <text x="60" y="680" text-anchor="end">T~200ms</text>
+    <text x="60" y="830" text-anchor="end">T~500ms</text>
+    <text x="60" y="940" text-anchor="end">T~800ms</text>
+  </g>
+
+  <!-- T=0: Process Entry -->
+  <circle cx="100" cy="80" r="6" fill="#3b82f6"/>
+  <rect x="130" y="65" width="350" height="35" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="145" y="87" font-weight="bold" fill="#1e40af">cli.tsx: Process Entry</text>
+  <text x="310" y="87" font-size="10" fill="#3b82f6">profileCheckpoint('cli_entry')</text>
+
+  <!-- Fast paths -->
+  <circle cx="100" cy="130" r="4" fill="#f59e0b"/>
+  <rect x="130" y="115" width="900" height="70" rx="6" fill="#fef3c7" stroke="#fbbf24" stroke-dasharray="3,3"/>
+  <text x="145" y="133" font-weight="bold" fill="#92400e">Fast-Path Dispatch (zero full-module loading)</text>
+  <g font-size="11" fill="#78350f">
+    <text x="145" y="153">--version</text><text x="280" y="153">--daemon-worker</text><text x="445" y="153">bridge/rc/sync</text>
+    <text x="600" y="153">daemon</text><text x="720" y="153">ps/logs/attach/kill</text><text x="900" y="153">new/list/reply</text>
+  </g>
+  <text x="145" y="173" font-size="10" fill="#92400e">If matched, process exits here. Otherwise falls through to main.tsx...</text>
+
+  <!-- T~20ms: Module evaluation -->
+  <circle cx="100" cy="220" r="6" fill="#3b82f6"/>
+  <rect x="130" y="205" width="420" height="35" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="145" y="227" font-weight="bold" fill="#1e40af">main.tsx: Module Evaluation Side-Effects</text>
+
+  <!-- Parallel prefetch -->
+  <rect x="580" y="200" width="450" height="80" rx="6" fill="#d1fae5" stroke="#6ee7b7"/>
+  <text x="595" y="218" font-weight="bold" fill="#065f46">Parallel Prefetch (background)</text>
+  <rect x="595" y="225" width="130" height="22" rx="4" fill="white" stroke="#34d399"/>
+  <text x="660" y="240" text-anchor="middle" font-size="10" fill="#065f46">MDM Settings</text>
+  <rect x="735" y="225" width="130" height="22" rx="4" fill="white" stroke="#34d399"/>
+  <text x="800" y="240" text-anchor="middle" font-size="10" fill="#065f46">Keychain (2x)</text>
+  <rect x="875" y="225" width="140" height="22" rx="4" fill="white" stroke="#34d399"/>
+  <text x="945" y="240" text-anchor="middle" font-size="10" fill="#065f46">MCP Config Read</text>
+  <text x="595" y="268" font-size="10" fill="#065f46">Saves ~33ms by parallelizing keychain subprocess calls</text>
+  <line x1="550" y1="222" x2="580" y2="240" stroke="#16a34a" stroke-width="1.5" marker-end="url(#ag)"/>
+
+  <!-- T~50ms: Config Init -->
+  <circle cx="100" cy="340" r="6" fill="#3b82f6"/>
+  <rect x="130" y="310" width="900" height="100" rx="6" fill="#e0e7ff" stroke="#a5b4fc"/>
+  <text x="145" y="332" font-weight="bold" fill="#3730a3">Config Initialization (memoized init())</text>
+  <g font-size="11">
+    <rect x="145" y="340" width="120" height="22" rx="4" fill="white" stroke="#818cf8"/>
+    <text x="205" y="355" text-anchor="middle" fill="#3730a3">enableConfigs</text>
+    <rect x="275" y="340" width="120" height="22" rx="4" fill="white" stroke="#818cf8"/>
+    <text x="335" y="355" text-anchor="middle" fill="#3730a3">loadSettings</text>
+    <rect x="405" y="340" width="100" height="22" rx="4" fill="white" stroke="#818cf8"/>
+    <text x="455" y="355" text-anchor="middle" fill="#3730a3">MDM await</text>
+    <rect x="515" y="340" width="120" height="22" rx="4" fill="white" stroke="#818cf8"/>
+    <text x="575" y="355" text-anchor="middle" fill="#3730a3">Auth resolve</text>
+    <rect x="645" y="340" width="120" height="22" rx="4" fill="white" stroke="#818cf8"/>
+    <text x="705" y="355" text-anchor="middle" fill="#3730a3">Policy limits</text>
+    <rect x="775" y="340" width="120" height="22" rx="4" fill="white" stroke="#818cf8"/>
+    <text x="835" y="355" text-anchor="middle" fill="#3730a3">GrowthBook</text>
+  </g>
+  <g font-size="11">
+    <rect x="145" y="372" width="130" height="22" rx="4" fill="white" stroke="#818cf8"/>
+    <text x="210" y="387" text-anchor="middle" fill="#3730a3">MCP bootstrap</text>
+    <rect x="285" y="372" width="130" height="22" rx="4" fill="white" stroke="#818cf8"/>
+    <text x="350" y="387" text-anchor="middle" fill="#3730a3">Plugin loading</text>
+    <rect x="425" y="372" width="150" height="22" rx="4" fill="white" stroke="#818cf8"/>
+    <text x="500" y="387" text-anchor="middle" fill="#3730a3">Command registry</text>
+    <rect x="585" y="372" width="120" height="22" rx="4" fill="white" stroke="#818cf8"/>
+    <text x="645" y="387" text-anchor="middle" fill="#3730a3">Migrations</text>
+    <rect x="715" y="372" width="130" height="22" rx="4" fill="white" stroke="#818cf8"/>
+    <text x="780" y="387" text-anchor="middle" fill="#3730a3">Scratchpad</text>
+  </g>
+
+  <!-- T~100ms: Commander -->
+  <circle cx="100" cy="460" r="6" fill="#3b82f6"/>
+  <rect x="130" y="440" width="500" height="80" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="145" y="462" font-weight="bold" fill="#1e40af">Commander CLI Parse</text>
+  <text x="145" y="482" font-size="11" fill="#1e3a8a">preAction hook: init() + trust check + onboarding</text>
+  <text x="145" y="502" font-size="11" fill="#1e3a8a">default action: processCliFlags() + determineClientType()</text>
+
+  <!-- Decision diamond -->
+  <polygon points="780,460 850,490 780,520 710,490" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="780" y="494" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">resume?</text>
+  <line x1="630" y1="480" x2="710" y2="490" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="850" y="475" font-size="10" fill="#16a34a">--continue</text>
+  <line x1="850" y1="490" x2="950" y2="490" stroke="#16a34a" stroke-width="1.5" marker-end="url(#ag)"/>
+  <rect x="950" y="475" width="140" height="30" rx="4" fill="#d1fae5" stroke="#6ee7b7"/>
+  <text x="1020" y="495" text-anchor="middle" font-size="11" fill="#065f46">Resume session</text>
+
+  <!-- T~200ms: Setup screens -->
+  <circle cx="100" cy="600" r="6" fill="#3b82f6"/>
+  <rect x="130" y="575" width="900" height="85" rx="6" fill="#f3e8ff" stroke="#c084fc"/>
+  <text x="145" y="597" font-weight="bold" fill="#6b21a8">Setup Phase (parallel where possible)</text>
+  <rect x="145" y="607" width="200" height="22" rx="4" fill="white" stroke="#a855f7"/>
+  <text x="245" y="622" text-anchor="middle" font-size="11" fill="#6b21a8">showSetupScreens()</text>
+  <rect x="355" y="607" width="200" height="22" rx="4" fill="white" stroke="#a855f7"/>
+  <text x="455" y="622" text-anchor="middle" font-size="11" fill="#6b21a8">Trust dialog (if needed)</text>
+  <rect x="565" y="607" width="200" height="22" rx="4" fill="white" stroke="#a855f7"/>
+  <text x="665" y="622" text-anchor="middle" font-size="11" fill="#6b21a8">AppState creation</text>
+  <rect x="775" y="607" width="240" height="22" rx="4" fill="white" stroke="#a855f7"/>
+  <text x="895" y="622" text-anchor="middle" font-size="11" fill="#6b21a8">MCP server connections</text>
+  <text x="145" y="648" font-size="10" fill="#7c3aed">setup() runs MCP connect + plugin resolve + model list in parallel</text>
+
+  <!-- T~500ms: REPL Launch -->
+  <circle cx="100" cy="770" r="8" fill="#16a34a"/>
+  <rect x="130" y="740" width="900" height="85" rx="6" fill="#d1fae5" stroke="#6ee7b7" stroke-width="2"/>
+  <text x="145" y="762" font-weight="bold" fill="#065f46">launchRepl() - Interactive Loop Starts</text>
+  <rect x="145" y="772" width="170" height="22" rx="4" fill="white" stroke="#34d399"/>
+  <text x="230" y="787" text-anchor="middle" font-size="11" fill="#065f46">Ink render(App)</text>
+  <rect x="325" y="772" width="170" height="22" rx="4" fill="white" stroke="#34d399"/>
+  <text x="410" y="787" text-anchor="middle" font-size="11" fill="#065f46">REPL.tsx mount</text>
+  <rect x="505" y="772" width="170" height="22" rx="4" fill="white" stroke="#34d399"/>
+  <text x="590" y="787" text-anchor="middle" font-size="11" fill="#065f46">PromptInput focus</text>
+  <rect x="685" y="772" width="170" height="22" rx="4" fill="white" stroke="#34d399"/>
+  <text x="770" y="787" text-anchor="middle" font-size="11" fill="#065f46">Initial prompt exec</text>
+  <text x="145" y="814" font-size="10" fill="#065f46">3 scenarios: fresh session / --prompt "..." / --continue (auto-submit resumed)</text>
+
+  <!-- T~800ms: Ready -->
+  <circle cx="100" cy="940" r="8" fill="#059669"/>
+  <rect x="130" y="925" width="350" height="35" rx="17" fill="#059669"/>
+  <text x="305" y="947" text-anchor="middle" font-size="13" font-weight="bold" fill="white">User sees prompt - Ready for input</text>
+</svg>

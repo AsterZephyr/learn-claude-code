@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" font-family="'SF Mono', 'Cascadia Code', monospace" font-size="12">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#475569"/></marker>
+  </defs>
+  <rect width="1100" height="700" fill="#f8fafc" rx="6"/>
+  <text x="550" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Tool System Architecture</text>
+
+  <!-- Tool Interface -->
+  <rect x="30" y="55" width="520" height="160" rx="8" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1.5"/>
+  <text x="50" y="80" font-size="14" font-weight="bold" fill="#3730a3">Tool&lt;Input, Output, P&gt; Interface</text>
+
+  <rect x="50" y="95" width="230" height="100" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="60" y="115" font-weight="bold" fill="#3730a3">Core Fields</text>
+  <text x="60" y="135" font-size="10" fill="#6366f1">name: string (unique ID)</text>
+  <text x="60" y="150" font-size="10" fill="#6366f1">description: string</text>
+  <text x="60" y="165" font-size="10" fill="#6366f1">inputSchema: JSONSchema</text>
+  <text x="60" y="180" font-size="10" fill="#6366f1">call(input, ctx): Output</text>
+
+  <rect x="295" y="95" width="240" height="100" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="305" y="115" font-weight="bold" fill="#3730a3">Permission Attrs</text>
+  <text x="305" y="135" font-size="10" fill="#6366f1">isReadOnly(): boolean</text>
+  <text x="305" y="150" font-size="10" fill="#6366f1">needsPermission(input): boolean</text>
+  <text x="305" y="165" font-size="10" fill="#6366f1">userFacingName(): string</text>
+  <text x="305" y="180" font-size="10" fill="#6366f1">prompt?: string (safety hint)</text>
+
+  <!-- buildTool Factory -->
+  <rect x="580" y="55" width="490" height="160" rx="8" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="600" y="80" font-size="14" font-weight="bold" fill="#065f46">buildTool() Factory Pattern</text>
+
+  <rect x="600" y="95" width="450" height="100" rx="6" fill="white" stroke="#34d399"/>
+  <text x="620" y="118" font-size="11" fill="#065f46">buildTool(config) => Tool instance</text>
+  <text x="620" y="140" font-size="10" fill="#059669">1. Validates inputSchema against Zod</text>
+  <text x="620" y="155" font-size="10" fill="#059669">2. Wraps call() with permission checks</text>
+  <text x="620" y="170" font-size="10" fill="#059669">3. Attaches hooks (PreToolUse / PostToolUse)</text>
+  <text x="620" y="185" font-size="10" fill="#059669">4. Returns frozen Tool object</text>
+
+  <!-- Tool Categories -->
+  <rect x="30" y="240" width="1040" height="170" rx="8" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="50" y="265" font-size="14" font-weight="bold" fill="#92400e">40+ Tools in 8 Categories</text>
+
+  <rect x="50" y="280" width="150" height="55" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="125" y="300" text-anchor="middle" font-weight="bold" fill="#92400e">File I/O (6)</text>
+  <text x="125" y="318" text-anchor="middle" font-size="9" fill="#b45309">Read, Write, Edit</text>
+  <text x="125" y="330" text-anchor="middle" font-size="9" fill="#b45309">Glob, Grep, NotebookEdit</text>
+
+  <rect x="210" y="280" width="150" height="55" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="285" y="300" text-anchor="middle" font-weight="bold" fill="#92400e">Execution (3)</text>
+  <text x="285" y="318" text-anchor="middle" font-size="9" fill="#b45309">Bash, LSP</text>
+  <text x="285" y="330" text-anchor="middle" font-size="9" fill="#b45309">WebFetch/WebSearch</text>
+
+  <rect x="370" y="280" width="150" height="55" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="445" y="300" text-anchor="middle" font-weight="bold" fill="#92400e">Agent (3)</text>
+  <text x="445" y="318" text-anchor="middle" font-size="9" fill="#b45309">AgentTool, Skill</text>
+  <text x="445" y="330" text-anchor="middle" font-size="9" fill="#b45309">SendMessage</text>
+
+  <rect x="530" y="280" width="150" height="55" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="605" y="300" text-anchor="middle" font-weight="bold" fill="#92400e">Planning (3)</text>
+  <text x="605" y="318" text-anchor="middle" font-size="9" fill="#b45309">EnterPlanMode</text>
+  <text x="605" y="330" text-anchor="middle" font-size="9" fill="#b45309">ExitPlanMode, Task*</text>
+
+  <rect x="690" y="280" width="150" height="55" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="765" y="300" text-anchor="middle" font-weight="bold" fill="#92400e">MCP Bridge (4)</text>
+  <text x="765" y="318" text-anchor="middle" font-size="9" fill="#b45309">MCP tool proxies</text>
+  <text x="765" y="330" text-anchor="middle" font-size="9" fill="#b45309">ListResources, Read</text>
+
+  <rect x="850" y="280" width="200" height="55" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="950" y="300" text-anchor="middle" font-weight="bold" fill="#92400e">UI/Workflow (5+)</text>
+  <text x="950" y="318" text-anchor="middle" font-size="9" fill="#b45309">AskUser, TodoWrite</text>
+  <text x="950" y="330" text-anchor="middle" font-size="9" fill="#b45309">Worktree, Cron, Remote</text>
+
+  <rect x="50" y="345" width="1000" height="50" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="70" y="365" font-size="11" fill="#78350f">Tool Filtering Pipeline: baseTools -> agentType filter -> skill allowedTools -> permission mode -> feature gates -> MCP tools merge</text>
+  <text x="70" y="382" font-size="11" fill="#78350f">Result: Each agent/context gets a customized subset of available tools</text>
+
+  <!-- 6-Layer Permission Pipeline -->
+  <rect x="30" y="430" width="1040" height="150" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="50" y="455" font-size="14" font-weight="bold" fill="#991b1b">6-Layer Permission Pipeline</text>
+
+  <rect x="50" y="470" width="140" height="45" rx="6" fill="white" stroke="#f87171"/>
+  <text x="120" y="490" text-anchor="middle" font-size="10" font-weight="bold" fill="#991b1b">1. Deny Rules</text>
+  <text x="120" y="505" text-anchor="middle" font-size="9" fill="#b91c1c">Hard block</text>
+  <line x1="190" y1="492" x2="210" y2="492" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="210" y="470" width="140" height="45" rx="6" fill="#d1fae5" stroke="#6ee7b7"/>
+  <text x="280" y="490" text-anchor="middle" font-size="10" font-weight="bold" fill="#065f46">2. Allow Rules</text>
+  <text x="280" y="505" text-anchor="middle" font-size="9" fill="#059669">Auto-approve</text>
+  <line x1="350" y1="492" x2="370" y2="492" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="370" y="470" width="140" height="45" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="440" y="490" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e40af">3. PreToolUse</text>
+  <text x="440" y="505" text-anchor="middle" font-size="9" fill="#3b82f6">Hook decision</text>
+  <line x1="510" y1="492" x2="530" y2="492" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="530" y="470" width="140" height="45" rx="6" fill="#f3e8ff" stroke="#c084fc"/>
+  <text x="600" y="490" text-anchor="middle" font-size="10" font-weight="bold" fill="#6b21a8">4. Mode Check</text>
+  <text x="600" y="505" text-anchor="middle" font-size="9" fill="#7c3aed">7 permission modes</text>
+  <line x1="670" y1="492" x2="690" y2="492" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="690" y="470" width="140" height="45" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="760" y="490" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">5. Safety Attr</text>
+  <text x="760" y="505" text-anchor="middle" font-size="9" fill="#b45309">isReadOnly check</text>
+  <line x1="830" y1="492" x2="850" y2="492" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="850" y="470" width="200" height="45" rx="6" fill="#0f172a"/>
+  <text x="950" y="490" text-anchor="middle" font-size="10" font-weight="bold" fill="white">6. User Prompt</text>
+  <text x="950" y="505" text-anchor="middle" font-size="9" fill="#94a3b8">Allow / Deny / Always</text>
+
+  <text x="50" y="555" font-size="10" fill="#b91c1c">Denial tracking: consecutive denials trigger auto-stop | Permission results cached per-session with key: tool+input hash</text>
+
+  <!-- Tool Execution Flow -->
+  <rect x="30" y="600" width="1040" height="80" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="50" y="625" font-size="14" font-weight="bold" fill="#334155">Tool Execution Flow</text>
+
+  <rect x="50" y="640" width="120" height="28" rx="4" fill="white" stroke="#94a3b8"/>
+  <text x="110" y="659" text-anchor="middle" font-size="10" fill="#475569">Parse input</text>
+  <line x1="170" y1="654" x2="190" y2="654" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="190" y="640" width="120" height="28" rx="4" fill="white" stroke="#94a3b8"/>
+  <text x="250" y="659" text-anchor="middle" font-size="10" fill="#475569">Validate schema</text>
+  <line x1="310" y1="654" x2="330" y2="654" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="330" y="640" width="130" height="28" rx="4" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="395" y="659" text-anchor="middle" font-size="10" fill="#991b1b">Permission check</text>
+  <line x1="460" y1="654" x2="480" y2="654" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="480" y="640" width="130" height="28" rx="4" fill="white" stroke="#94a3b8"/>
+  <text x="545" y="659" text-anchor="middle" font-size="10" fill="#475569">PreToolUse hooks</text>
+  <line x1="610" y1="654" x2="630" y2="654" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="630" y="640" width="120" height="28" rx="4" fill="#d1fae5" stroke="#6ee7b7"/>
+  <text x="690" y="659" text-anchor="middle" font-size="10" fill="#065f46">Execute call()</text>
+  <line x1="750" y1="654" x2="770" y2="654" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="770" y="640" width="130" height="28" rx="4" fill="white" stroke="#94a3b8"/>
+  <text x="835" y="659" text-anchor="middle" font-size="10" fill="#475569">PostToolUse hooks</text>
+  <line x1="900" y1="654" x2="920" y2="654" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="920" y="640" width="130" height="28" rx="4" fill="white" stroke="#94a3b8"/>
+  <text x="985" y="659" text-anchor="middle" font-size="10" fill="#475569">Format result</text>
+</svg>

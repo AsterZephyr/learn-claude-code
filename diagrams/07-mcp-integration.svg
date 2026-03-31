@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 750" font-family="'SF Mono', 'Cascadia Code', monospace" font-size="12">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#475569"/></marker>
+    <marker id="ab" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#3b82f6"/></marker>
+  </defs>
+  <rect width="1100" height="750" fill="#f8fafc" rx="6"/>
+  <text x="550" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">MCP Integration Architecture</text>
+
+  <!-- Claude Code (center) -->
+  <rect x="350" y="60" width="400" height="60" rx="8" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="2"/>
+  <text x="550" y="95" text-anchor="middle" font-size="16" font-weight="bold" fill="#3730a3">Claude Code MCP Client</text>
+
+  <!-- 7 Transport Types -->
+  <text x="550" y="150" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">7 Transport Types</text>
+
+  <rect x="30" y="170" width="140" height="80" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="100" y="195" text-anchor="middle" font-weight="bold" fill="#1e40af">stdio</text>
+  <text x="100" y="215" text-anchor="middle" font-size="9" fill="#3b82f6">Local process</text>
+  <text x="100" y="230" text-anchor="middle" font-size="9" fill="#3b82f6">stdin/stdout</text>
+
+  <rect x="185" y="170" width="140" height="80" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="255" y="195" text-anchor="middle" font-weight="bold" fill="#1e40af">SSE</text>
+  <text x="255" y="215" text-anchor="middle" font-size="9" fill="#3b82f6">Server-Sent Events</text>
+  <text x="255" y="230" text-anchor="middle" font-size="9" fill="#3b82f6">HTTP long-poll</text>
+
+  <rect x="340" y="170" width="140" height="80" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="410" y="195" text-anchor="middle" font-weight="bold" fill="#1e40af">HTTP</text>
+  <text x="410" y="215" text-anchor="middle" font-size="9" fill="#3b82f6">Streamable HTTP</text>
+  <text x="410" y="230" text-anchor="middle" font-size="9" fill="#3b82f6">Stateless</text>
+
+  <rect x="495" y="170" width="140" height="80" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="565" y="195" text-anchor="middle" font-weight="bold" fill="#1e40af">WebSocket</text>
+  <text x="565" y="215" text-anchor="middle" font-size="9" fill="#3b82f6">Bidirectional</text>
+  <text x="565" y="230" text-anchor="middle" font-size="9" fill="#3b82f6">Persistent</text>
+
+  <rect x="650" y="170" width="140" height="80" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="720" y="195" text-anchor="middle" font-weight="bold" fill="#92400e">SDK</text>
+  <text x="720" y="215" text-anchor="middle" font-size="9" fill="#b45309">InProcess</text>
+  <text x="720" y="230" text-anchor="middle" font-size="9" fill="#b45309">SdkControl</text>
+
+  <rect x="805" y="170" width="130" height="80" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="870" y="195" text-anchor="middle" font-weight="bold" fill="#92400e">IDE</text>
+  <text x="870" y="215" text-anchor="middle" font-size="9" fill="#b45309">VS Code</text>
+  <text x="870" y="230" text-anchor="middle" font-size="9" fill="#b45309">JetBrains</text>
+
+  <rect x="950" y="170" width="120" height="80" rx="6" fill="#fce7f3" stroke="#f9a8d4"/>
+  <text x="1010" y="195" text-anchor="middle" font-weight="bold" fill="#9d174d">claude.ai</text>
+  <text x="1010" y="215" text-anchor="middle" font-size="9" fill="#be185d">Proxy fetch</text>
+  <text x="1010" y="230" text-anchor="middle" font-size="9" fill="#be185d">401 retry</text>
+
+  <!-- Config sources -->
+  <rect x="30" y="280" width="1040" height="100" rx="8" fill="#f3e8ff" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="50" y="305" font-size="14" font-weight="bold" fill="#6b21a8">6-Level Configuration Priority</text>
+
+  <g font-size="11">
+    <rect x="50" y="315" width="150" height="45" rx="6" fill="white" stroke="#a855f7"/>
+    <text x="125" y="335" text-anchor="middle" font-weight="bold" fill="#6b21a8">1. Enterprise</text>
+    <text x="125" y="350" text-anchor="middle" font-size="9" fill="#7c3aed">allowlist/denylist</text>
+
+    <rect x="215" y="315" width="150" height="45" rx="6" fill="white" stroke="#a855f7"/>
+    <text x="290" y="335" text-anchor="middle" font-weight="bold" fill="#6b21a8">2. Global</text>
+    <text x="290" y="350" text-anchor="middle" font-size="9" fill="#7c3aed">~/.claude/settings</text>
+
+    <rect x="380" y="315" width="150" height="45" rx="6" fill="white" stroke="#a855f7"/>
+    <text x="455" y="335" text-anchor="middle" font-weight="bold" fill="#6b21a8">3. Project</text>
+    <text x="455" y="350" text-anchor="middle" font-size="9" fill="#7c3aed">.claude/settings</text>
+
+    <rect x="545" y="315" width="150" height="45" rx="6" fill="white" stroke="#a855f7"/>
+    <text x="620" y="335" text-anchor="middle" font-weight="bold" fill="#6b21a8">4. Plugins</text>
+    <text x="620" y="350" text-anchor="middle" font-size="9" fill="#7c3aed">plugin manifests</text>
+
+    <rect x="710" y="315" width="150" height="45" rx="6" fill="white" stroke="#a855f7"/>
+    <text x="785" y="335" text-anchor="middle" font-weight="bold" fill="#6b21a8">5. claude.ai</text>
+    <text x="785" y="350" text-anchor="middle" font-size="9" fill="#7c3aed">API fetched</text>
+
+    <rect x="875" y="315" width="180" height="45" rx="6" fill="white" stroke="#a855f7"/>
+    <text x="965" y="335" text-anchor="middle" font-weight="bold" fill="#6b21a8">6. Bridge/Remote</text>
+    <text x="965" y="350" text-anchor="middle" font-size="9" fill="#7c3aed">WorkSecret.mcp_config</text>
+  </g>
+
+  <!-- Tool Bridging -->
+  <rect x="30" y="405" width="520" height="160" rx="8" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="50" y="430" font-size="14" font-weight="bold" fill="#065f46">Tool Bridging</text>
+
+  <rect x="50" y="445" width="200" height="40" rx="6" fill="white" stroke="#34d399"/>
+  <text x="150" y="470" text-anchor="middle" fill="#065f46">fetchToolsForClient()</text>
+
+  <line x1="250" y1="465" x2="280" y2="465" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="280" y="445" width="250" height="40" rx="6" fill="white" stroke="#34d399"/>
+  <text x="405" y="462" text-anchor="middle" font-size="11" fill="#065f46">MCP Tool -> Claude Tool</text>
+  <text x="405" y="478" text-anchor="middle" font-size="9" fill="#059669">mcp__serverName__toolName</text>
+
+  <rect x="50" y="500" width="490" height="50" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="60" y="520" font-size="10" fill="#065f46">MCPTool (base tool): template at build time, runtime override with server-specific schema</text>
+  <text x="60" y="535" font-size="10" fill="#065f46">Dedup: URL signature hash to avoid plugin/claude.ai duplicates</text>
+
+  <!-- Resource Management -->
+  <rect x="580" y="405" width="490" height="160" rx="8" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="600" y="430" font-size="14" font-weight="bold" fill="#92400e">Resource &amp; Elicitation</text>
+
+  <rect x="600" y="445" width="220" height="50" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="710" y="465" text-anchor="middle" font-weight="bold" fill="#92400e">Resources</text>
+  <text x="710" y="483" text-anchor="middle" font-size="10" fill="#b45309">LRU cache + change notify</text>
+
+  <rect x="840" y="445" width="220" height="50" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="950" y="465" text-anchor="middle" font-weight="bold" fill="#92400e">Elicitation</text>
+  <text x="950" y="483" text-anchor="middle" font-size="10" fill="#b45309">form/url modes, UI queue</text>
+
+  <rect x="600" y="505" width="460" height="45" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="610" y="525" font-size="10" fill="#92400e">Authentication: ClaudeAuthProvider -> McpAuthTool (pseudo-tool) -> OAuth PKCE</text>
+  <text x="610" y="540" font-size="10" fill="#92400e">Cross-app auth (XAA), step-up detection, keychain caching</text>
+
+  <!-- Connection Flow -->
+  <rect x="30" y="590" width="1040" height="140" rx="8" fill="white" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="550" y="615" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">Connection Lifecycle</text>
+
+  <rect x="60" y="630" width="130" height="40" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="125" y="655" text-anchor="middle" font-size="11" fill="#1e40af">Config parse</text>
+  <line x1="190" y1="650" x2="220" y2="650" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="220" y="630" width="130" height="40" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="285" y="655" text-anchor="middle" font-size="11" fill="#1e40af">Batch connect</text>
+  <line x1="350" y1="650" x2="380" y2="650" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="380" y="630" width="130" height="40" rx="6" fill="#d1fae5" stroke="#6ee7b7"/>
+  <text x="445" y="655" text-anchor="middle" font-size="11" fill="#065f46">Fetch tools</text>
+  <line x1="510" y1="650" x2="540" y2="650" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="540" y="630" width="130" height="40" rx="6" fill="#d1fae5" stroke="#6ee7b7"/>
+  <text x="605" y="655" text-anchor="middle" font-size="11" fill="#065f46">Register tools</text>
+  <line x1="670" y1="650" x2="700" y2="650" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="700" y="630" width="130" height="40" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="765" y="655" text-anchor="middle" font-size="11" fill="#92400e">Monitor</text>
+  <line x1="830" y1="650" x2="860" y2="650" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="860" y="630" width="180" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="950" y="655" text-anchor="middle" font-size="11" fill="#475569">Reconnect on fail</text>
+
+  <text x="60" y="710" font-size="10" fill="#64748b">Batch: local=3 parallel, remote=20 parallel | Memoized connections | ensureConnectedClient() auto-reconnect</text>
+</svg>

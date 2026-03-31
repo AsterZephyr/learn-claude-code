@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 650" font-family="'SF Mono', 'Cascadia Code', monospace" font-size="12">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#475569"/></marker>
+  </defs>
+  <rect width="1100" height="650" fill="#f8fafc" rx="6"/>
+  <text x="550" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Security &amp; Permission Model</text>
+
+  <!-- 7 Permission Modes -->
+  <rect x="30" y="55" width="1040" height="165" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="50" y="80" font-size="14" font-weight="bold" fill="#991b1b">7 Permission Modes</text>
+
+  <rect x="50" y="95" width="140" height="55" rx="6" fill="white" stroke="#f87171"/>
+  <text x="120" y="115" text-anchor="middle" font-weight="bold" font-size="11" fill="#991b1b">default</text>
+  <text x="120" y="133" text-anchor="middle" font-size="9" fill="#b91c1c">Ask for writes</text>
+  <text x="120" y="145" text-anchor="middle" font-size="9" fill="#b91c1c">+ dangerous ops</text>
+
+  <rect x="200" y="95" width="140" height="55" rx="6" fill="white" stroke="#f87171"/>
+  <text x="270" y="115" text-anchor="middle" font-weight="bold" font-size="11" fill="#991b1b">acceptEdits</text>
+  <text x="270" y="133" text-anchor="middle" font-size="9" fill="#b91c1c">Auto-allow file</text>
+  <text x="270" y="145" text-anchor="middle" font-size="9" fill="#b91c1c">edits, ask bash</text>
+
+  <rect x="350" y="95" width="130" height="55" rx="6" fill="white" stroke="#f87171"/>
+  <text x="415" y="115" text-anchor="middle" font-weight="bold" font-size="11" fill="#991b1b">plan</text>
+  <text x="415" y="133" text-anchor="middle" font-size="9" fill="#b91c1c">Read-only mode</text>
+  <text x="415" y="145" text-anchor="middle" font-size="9" fill="#b91c1c">No modifications</text>
+
+  <rect x="490" y="95" width="130" height="55" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="555" y="115" text-anchor="middle" font-weight="bold" font-size="11" fill="#92400e">auto</text>
+  <text x="555" y="133" text-anchor="middle" font-size="9" fill="#b45309">Auto-allow most</text>
+  <text x="555" y="145" text-anchor="middle" font-size="9" fill="#b45309">YOLO classifier</text>
+
+  <rect x="630" y="95" width="150" height="55" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="705" y="115" text-anchor="middle" font-weight="bold" font-size="11" fill="#92400e">bypassPerms</text>
+  <text x="705" y="133" text-anchor="middle" font-size="9" fill="#b45309">Skip all checks</text>
+  <text x="705" y="145" text-anchor="middle" font-size="9" fill="#b45309">CLI flag only</text>
+
+  <rect x="790" y="95" width="130" height="55" rx="6" fill="white" stroke="#f87171"/>
+  <text x="855" y="115" text-anchor="middle" font-weight="bold" font-size="11" fill="#991b1b">dontAsk</text>
+  <text x="855" y="133" text-anchor="middle" font-size="9" fill="#b91c1c">Allow or skip</text>
+  <text x="855" y="145" text-anchor="middle" font-size="9" fill="#b91c1c">Never prompt</text>
+
+  <rect x="930" y="95" width="120" height="55" rx="6" fill="white" stroke="#f87171"/>
+  <text x="990" y="115" text-anchor="middle" font-weight="bold" font-size="11" fill="#991b1b">bubble</text>
+  <text x="990" y="133" text-anchor="middle" font-size="9" fill="#b91c1c">Escalate to</text>
+  <text x="990" y="145" text-anchor="middle" font-size="9" fill="#b91c1c">parent agent</text>
+
+  <rect x="50" y="160" width="1000" height="45" rx="6" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="70" y="180" font-size="11" fill="#991b1b">YOLO Classifier (auto mode): ML-based safety scoring of bash commands</text>
+  <text x="70" y="197" font-size="11" fill="#991b1b">Categories: safe (git status) | moderate (npm install) | dangerous (rm -rf, curl|bash) | blocked (sudo rm)</text>
+
+  <!-- Trust Model -->
+  <rect x="30" y="240" width="520" height="140" rx="8" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="50" y="265" font-size="14" font-weight="bold" fill="#065f46">Trust Model (4 Levels)</text>
+
+  <rect x="50" y="280" width="230" height="85" rx="6" fill="white" stroke="#34d399"/>
+  <text x="70" y="300" font-weight="bold" fill="#065f46">Config Scope Priority</text>
+  <text x="70" y="320" font-size="10" fill="#059669">1. Enterprise policy (highest)</text>
+  <text x="70" y="335" font-size="10" fill="#059669">2. User settings (~/.claude/)</text>
+  <text x="70" y="350" font-size="10" fill="#059669">3. Project settings (.claude/)</text>
+
+  <rect x="295" y="280" width="235" height="85" rx="6" fill="white" stroke="#34d399"/>
+  <text x="315" y="300" font-weight="bold" fill="#065f46">Allow/Deny Rules</text>
+  <text x="315" y="320" font-size="10" fill="#059669">allowedTools: [pattern]</text>
+  <text x="315" y="335" font-size="10" fill="#059669">deniedTools: [pattern]</text>
+  <text x="315" y="350" font-size="10" fill="#059669">Deny always wins over allow</text>
+
+  <!-- Sandbox -->
+  <rect x="580" y="240" width="490" height="140" rx="8" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1.5"/>
+  <text x="600" y="265" font-size="14" font-weight="bold" fill="#3730a3">Sandbox Manager</text>
+
+  <rect x="600" y="280" width="220" height="85" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="620" y="300" font-weight="bold" fill="#3730a3">macOS Sandbox</text>
+  <text x="620" y="320" font-size="10" fill="#6366f1">sandbox-exec profiles</text>
+  <text x="620" y="335" font-size="10" fill="#6366f1">File system restrictions</text>
+  <text x="620" y="350" font-size="10" fill="#6366f1">Network access controls</text>
+
+  <rect x="830" y="280" width="220" height="85" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="850" y="300" font-weight="bold" fill="#3730a3">Linux Sandbox</text>
+  <text x="850" y="320" font-size="10" fill="#6366f1">Docker containers</text>
+  <text x="850" y="335" font-size="10" fill="#6366f1">Namespace isolation</text>
+  <text x="850" y="350" font-size="10" fill="#6366f1">Seccomp profiles</text>
+
+  <!-- Denial Tracking -->
+  <rect x="30" y="400" width="520" height="110" rx="8" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="50" y="425" font-size="14" font-weight="bold" fill="#92400e">Denial Tracking &amp; Safety</text>
+
+  <rect x="50" y="440" width="480" height="55" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="70" y="460" font-size="11" fill="#78350f">Consecutive denial counter: 3+ denials triggers auto-stop warning</text>
+  <text x="70" y="478" font-size="11" fill="#78350f">Permission result cache: tool+input hash -> allow/deny (per-session)</text>
+  <text x="70" y="493" font-size="11" fill="#78350f">Abuse detection: rapid tool calls, excessive file writes, suspicious patterns</text>
+
+  <!-- Policy Limits -->
+  <rect x="580" y="400" width="490" height="110" rx="8" fill="#f3e8ff" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="600" y="425" font-size="14" font-weight="bold" fill="#6b21a8">Policy &amp; Rate Limits</text>
+
+  <rect x="600" y="440" width="450" height="55" rx="6" fill="white" stroke="#a855f7"/>
+  <text x="620" y="460" font-size="11" fill="#7c3aed">Organization policy: tool restrictions, model allowlist, max tokens</text>
+  <text x="620" y="478" font-size="11" fill="#7c3aed">Rate limiting: per-user RPM, per-org TPM, sliding window</text>
+  <text x="620" y="493" font-size="11" fill="#7c3aed">Cost limits: per-session cap, daily budget, org-level controls</text>
+
+  <!-- Security Flow -->
+  <rect x="30" y="530" width="1040" height="100" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="50" y="555" font-size="14" font-weight="bold" fill="#334155">End-to-End Security Flow</text>
+
+  <rect x="50" y="570" width="120" height="40" rx="6" fill="white" stroke="#94a3b8"/>
+  <text x="110" y="595" text-anchor="middle" font-size="10" fill="#475569">User input</text>
+  <line x1="170" y1="590" x2="190" y2="590" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="190" y="570" width="130" height="40" rx="6" fill="white" stroke="#94a3b8"/>
+  <text x="255" y="595" text-anchor="middle" font-size="10" fill="#475569">Input validation</text>
+  <line x1="320" y1="590" x2="340" y2="590" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="340" y="570" width="130" height="40" rx="6" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="405" y="595" text-anchor="middle" font-size="10" fill="#991b1b">Perm pipeline</text>
+  <line x1="470" y1="590" x2="490" y2="590" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="490" y="570" width="120" height="40" rx="6" fill="white" stroke="#94a3b8"/>
+  <text x="550" y="595" text-anchor="middle" font-size="10" fill="#475569">Sandbox exec</text>
+  <line x1="610" y1="590" x2="630" y2="590" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="630" y="570" width="130" height="40" rx="6" fill="white" stroke="#94a3b8"/>
+  <text x="695" y="595" text-anchor="middle" font-size="10" fill="#475569">Output filter</text>
+  <line x1="760" y1="590" x2="780" y2="590" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="780" y="570" width="130" height="40" rx="6" fill="white" stroke="#94a3b8"/>
+  <text x="845" y="595" text-anchor="middle" font-size="10" fill="#475569">Audit log</text>
+  <line x1="910" y1="590" x2="930" y2="590" stroke="#475569" stroke-width="1" marker-end="url(#a)"/>
+
+  <rect x="930" y="570" width="120" height="40" rx="6" fill="#d1fae5" stroke="#6ee7b7"/>
+  <text x="990" y="595" text-anchor="middle" font-size="10" fill="#065f46">User sees result</text>
+</svg>

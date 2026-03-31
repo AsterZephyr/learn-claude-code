@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" font-family="'SF Mono', 'Cascadia Code', monospace" font-size="12">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#475569"/></marker>
+    <marker id="ar" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#dc2626"/></marker>
+  </defs>
+  <rect width="1100" height="800" fill="#f8fafc" rx="6"/>
+  <text x="550" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Query Execution Flow</text>
+
+  <!-- User Input -->
+  <rect x="30" y="55" width="180" height="40" rx="20" fill="#0f172a"/>
+  <text x="120" y="80" text-anchor="middle" fill="white" font-weight="bold">User Input</text>
+
+  <!-- Arrow -->
+  <line x1="210" y1="75" x2="260" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- processUserInput -->
+  <rect x="260" y="55" width="180" height="40" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="350" y="80" text-anchor="middle" fill="#1e40af">processUserInput()</text>
+
+  <!-- Decision: command or query -->
+  <polygon points="550,55 620,75 550,95 480,75" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="550" y="79" text-anchor="middle" font-size="10" fill="#92400e">slash?</text>
+  <line x1="440" y1="75" x2="480" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Command branch -->
+  <line x1="550" y1="55" x2="550" y2="30" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="555" y="42" font-size="10" fill="#92400e">yes</text>
+  <rect x="620" y="15" width="140" height="30" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="690" y="35" text-anchor="middle" fill="#92400e">Command dispatch</text>
+  <line x1="550" y1="30" x2="620" y2="30" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Query branch -->
+  <line x1="620" y1="75" x2="680" y2="75" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="645" y="68" font-size="10" fill="#475569">no</text>
+
+  <!-- Query entry -->
+  <rect x="680" y="55" width="160" height="40" rx="6" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="2"/>
+  <text x="760" y="80" text-anchor="middle" font-weight="bold" fill="#3730a3">query()</text>
+
+  <!-- Main loop box -->
+  <rect x="30" y="120" width="1040" height="640" rx="8" fill="white" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="50" y="145" font-size="14" font-weight="bold" fill="#3730a3">Query Loop (continues until terminal reason)</text>
+
+  <!-- Step 1: Pre-query hooks -->
+  <rect x="60" y="160" width="250" height="45" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="80" y="180" font-weight="bold" fill="#92400e">1. Pre-query Hooks</text>
+  <text x="80" y="195" font-size="10" fill="#b45309">onBeforeQuery, moreright</text>
+
+  <!-- Step 2: Message normalization -->
+  <line x1="310" y1="182" x2="340" y2="182" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="340" y="160" width="250" height="45" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="360" y="180" font-weight="bold" fill="#1e40af">2. Message Normalization</text>
+  <text x="360" y="195" font-size="10" fill="#3b82f6">addSystemReminders, formatMessages</text>
+
+  <!-- Step 3: Token budget -->
+  <line x1="590" y1="182" x2="620" y2="182" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="620" y="160" width="220" height="45" rx="6" fill="#fce7f3" stroke="#f9a8d4"/>
+  <text x="640" y="180" font-weight="bold" fill="#9d174d">3. Token Budget Check</text>
+  <text x="640" y="195" font-size="10" fill="#be185d">90% threshold warning</text>
+
+  <!-- Auto-compact branch -->
+  <line x1="840" y1="182" x2="870" y2="182" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <polygon points="950,160 1010,182 950,205 890,182" fill="#fce7f3" stroke="#ec4899"/>
+  <text x="950" y="186" text-anchor="middle" font-size="10" fill="#9d174d">full?</text>
+  <line x1="950" y1="205" x2="950" y2="230" stroke="#dc2626" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="860" y="230" width="180" height="35" rx="6" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="950" y="252" text-anchor="middle" fill="#991b1b">Auto-compact 5 layers</text>
+
+  <!-- Step 4: API Call -->
+  <rect x="60" y="290" width="980" height="110" rx="6" fill="#e0e7ff" stroke="#818cf8" stroke-width="2"/>
+  <text x="80" y="315" font-size="14" font-weight="bold" fill="#3730a3">4. API Call (services/api/claude.js)</text>
+
+  <!-- Streaming inside -->
+  <rect x="80" y="325" width="220" height="60" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="100" y="345" font-size="11" font-weight="bold" fill="#3730a3">Streaming Response</text>
+  <text x="100" y="362" font-size="10" fill="#6366f1">AsyncGenerator yield chunks</text>
+  <text x="100" y="376" font-size="10" fill="#6366f1">text_delta | tool_use blocks</text>
+
+  <rect x="320" y="325" width="200" height="60" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="340" y="345" font-size="11" font-weight="bold" fill="#3730a3">Retry Logic</text>
+  <text x="340" y="362" font-size="10" fill="#6366f1">429/529: backoff + retry</text>
+  <text x="340" y="376" font-size="10" fill="#6366f1">401: refresh token</text>
+
+  <rect x="540" y="325" width="240" height="60" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="560" y="345" font-size="11" font-weight="bold" fill="#3730a3">Multi-Backend</text>
+  <text x="560" y="362" font-size="10" fill="#6366f1">Direct | Bedrock | Vertex | Foundry</text>
+  <text x="560" y="376" font-size="10" fill="#6366f1">Fast Mode fallback</text>
+
+  <rect x="800" y="325" width="220" height="60" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="820" y="345" font-size="11" font-weight="bold" fill="#3730a3">Extended Thinking</text>
+  <text x="820" y="362" font-size="10" fill="#6366f1">thinking blocks (up to 32K)</text>
+  <text x="820" y="376" font-size="10" fill="#6366f1">budget: alwaysThinkingEnabled</text>
+
+  <!-- Decision: tool_use or text? -->
+  <polygon points="550,430 640,460 550,490 460,460" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="550" y="464" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">tool_use?</text>
+  <line x1="550" y1="400" x2="550" y2="430" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Text response (right) -->
+  <line x1="640" y1="460" x2="750" y2="460" stroke="#16a34a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="680" y="452" font-size="10" fill="#16a34a">text only</text>
+  <rect x="750" y="440" width="280" height="80" rx="6" fill="#d1fae5" stroke="#6ee7b7" stroke-width="2"/>
+  <text x="770" y="465" font-size="13" font-weight="bold" fill="#065f46">Terminal: Text Response</text>
+  <text x="770" y="485" font-size="10" fill="#059669">Post-sampling hooks</text>
+  <text x="770" y="500" font-size="10" fill="#059669">Stop hooks (onTurnComplete)</text>
+  <text x="770" y="515" font-size="10" fill="#059669">Render in UI</text>
+
+  <!-- Tool use (down) -->
+  <line x1="550" y1="490" x2="550" y2="520" stroke="#dc2626" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="555" y="510" font-size="10" fill="#dc2626">has tools</text>
+
+  <!-- Tool execution pipeline -->
+  <rect x="60" y="520" width="700" height="210" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="80" y="545" font-size="14" font-weight="bold" fill="#9a3412">5. Tool Execution Pipeline</text>
+
+  <!-- Permission check -->
+  <rect x="80" y="560" width="190" height="50" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="100" y="580" font-weight="bold" fill="#92400e">PreToolUse Hooks</text>
+  <text x="100" y="596" font-size="10" fill="#b45309">matcher + permission check</text>
+
+  <!-- Permission decision -->
+  <line x1="270" y1="585" x2="300" y2="585" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <polygon points="370,560 420,585 370,610 320,585" fill="#fee2e2" stroke="#f87171"/>
+  <text x="370" y="589" text-anchor="middle" font-size="10" fill="#991b1b">allow?</text>
+
+  <!-- Denied -->
+  <line x1="370" y1="610" x2="370" y2="640" stroke="#dc2626" stroke-width="1.5"/>
+  <rect x="300" y="640" width="140" height="30" rx="6" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="370" y="660" text-anchor="middle" font-size="10" fill="#991b1b">Denied -> error result</text>
+
+  <!-- Allowed -->
+  <line x1="420" y1="585" x2="460" y2="585" stroke="#16a34a" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Tool handler -->
+  <rect x="460" y="560" width="140" height="50" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="480" y="580" font-weight="bold" fill="#92400e">tool.call()</text>
+  <text x="480" y="596" font-size="10" fill="#b45309">handler execution</text>
+
+  <!-- PostToolUse -->
+  <line x1="600" y1="585" x2="630" y2="585" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="630" y="560" width="110" height="50" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="650" y="580" font-weight="bold" fill="#92400e">PostToolUse</text>
+  <text x="650" y="596" font-size="10" fill="#b45309">hooks</text>
+
+  <!-- Streaming executor note -->
+  <rect x="80" y="620" width="660" height="30" rx="4" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="100" y="640" font-size="10" fill="#92400e">StreamingToolExecutor: safe tools run in parallel, unsafe tools run exclusively. Sibling abort on error.</text>
+
+  <!-- Concurrent tools note -->
+  <rect x="80" y="655" width="660" height="30" rx="4" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="100" y="675" font-size="10" fill="#92400e">Concurrency: isConcurrencySafe=true (Read, Glob, Grep...) || false (Bash, Edit, Write...) runs sequentially</text>
+
+  <!-- Loop back arrow -->
+  <path d="M 550 700 L 550 730 Q 550 745 535 745 L 35 745 Q 20 745 20 730 L 20 182 Q 20 165 35 165 L 55 165" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#a)"/>
+  <rect x="180" y="730" width="350" height="30" rx="15" fill="#3b82f6"/>
+  <text x="355" y="750" text-anchor="middle" fill="white" font-weight="bold">Re-enter query loop with tool results</text>
+
+  <!-- Continue reasons -->
+  <rect x="790" y="540" width="250" height="190" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="810" y="562" font-weight="bold" fill="#334155">Continue Reasons:</text>
+  <g font-size="10" fill="#475569">
+    <text x="810" y="582">tool_use (has tool calls)</text>
+    <text x="810" y="598">max_tokens (hit limit)</text>
+    <text x="810" y="614">interrupted (user cancel)</text>
+    <text x="810" y="630">hook_continue</text>
+    <text x="810" y="646">refusal_override</text>
+  </g>
+  <text x="810" y="672" font-weight="bold" fill="#334155">Terminal Reasons:</text>
+  <g font-size="10" fill="#475569">
+    <text x="810" y="692">end_turn (natural stop)</text>
+    <text x="810" y="708">no tool_use in response</text>
+    <text x="810" y="724">budget exhausted</text>
+  </g>
+</svg>

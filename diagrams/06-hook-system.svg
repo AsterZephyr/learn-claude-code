@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" font-family="'SF Mono', 'Cascadia Code', monospace" font-size="12">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#475569"/></marker>
+    <marker id="ab" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#3b82f6"/></marker>
+  </defs>
+  <rect width="1100" height="700" fill="#f8fafc" rx="6"/>
+  <text x="550" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Hook System Architecture</text>
+
+  <!-- Hook Event Categories -->
+  <rect x="30" y="50" width="520" height="280" rx="8" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1.5"/>
+  <text x="50" y="75" font-size="14" font-weight="bold" fill="#3730a3">27 Hook Events</text>
+
+  <rect x="50" y="90" width="230" height="110" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="60" y="110" font-weight="bold" fill="#3730a3">Tool Lifecycle</text>
+  <text x="60" y="128" font-size="10" fill="#4338ca">PreToolUse</text>
+  <text x="60" y="143" font-size="10" fill="#4338ca">PostToolUse</text>
+  <text x="60" y="158" font-size="10" fill="#4338ca">PermissionRequest</text>
+  <text x="60" y="173" font-size="10" fill="#4338ca">ToolError</text>
+  <text x="60" y="188" font-size="10" fill="#4338ca">ToolRetry</text>
+
+  <rect x="295" y="90" width="240" height="110" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="305" y="110" font-weight="bold" fill="#3730a3">Session Lifecycle</text>
+  <text x="305" y="128" font-size="10" fill="#4338ca">SessionStart / SessionEnd</text>
+  <text x="305" y="143" font-size="10" fill="#4338ca">Stop / PreCompact</text>
+  <text x="305" y="158" font-size="10" fill="#4338ca">PostSampling</text>
+  <text x="305" y="173" font-size="10" fill="#4338ca">Notification / SubagentStop</text>
+  <text x="305" y="188" font-size="10" fill="#4338ca">PreSubmitPrompt</text>
+
+  <rect x="50" y="210" width="230" height="100" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="60" y="230" font-weight="bold" fill="#3730a3">User Interaction</text>
+  <text x="60" y="248" font-size="10" fill="#4338ca">UserPromptSubmit</text>
+  <text x="60" y="263" font-size="10" fill="#4338ca">UserInputChanged</text>
+  <text x="60" y="278" font-size="10" fill="#4338ca">UserApproved / UserDenied</text>
+  <text x="60" y="293" font-size="10" fill="#4338ca">Elicitation</text>
+
+  <rect x="295" y="210" width="240" height="100" rx="6" fill="white" stroke="#818cf8"/>
+  <text x="305" y="230" font-weight="bold" fill="#3730a3">Advanced</text>
+  <text x="305" y="248" font-size="10" fill="#4338ca">PreSampling / PostMessage</text>
+  <text x="305" y="263" font-size="10" fill="#4338ca">ContextWindowOverflow</text>
+  <text x="305" y="278" font-size="10" fill="#4338ca">AgentCreated / AgentDestroyed</text>
+  <text x="305" y="293" font-size="10" fill="#4338ca">McpServerStarted</text>
+
+  <!-- Hook Types (right) -->
+  <rect x="580" y="50" width="490" height="280" rx="8" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="600" y="75" font-size="14" font-weight="bold" fill="#92400e">4 Hook Types (user-configurable)</text>
+
+  <rect x="600" y="90" width="220" height="100" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="610" y="110" font-weight="bold" fill="#92400e">command</text>
+  <text x="610" y="128" font-size="10" fill="#78350f">Shell command execution</text>
+  <text x="610" y="143" font-size="10" fill="#78350f">timeout, shell type</text>
+  <text x="610" y="158" font-size="10" fill="#78350f">stdout -> JSON parse</text>
+  <text x="610" y="173" font-size="10" fill="#78350f">exit code: 0=ok, 2=block</text>
+
+  <rect x="840" y="90" width="220" height="100" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="850" y="110" font-weight="bold" fill="#92400e">prompt</text>
+  <text x="850" y="128" font-size="10" fill="#78350f">LLM-based validation</text>
+  <text x="850" y="143" font-size="10" fill="#78350f">Anthropic API call</text>
+  <text x="850" y="158" font-size="10" fill="#78350f">Structured JSON output</text>
+  <text x="850" y="173" font-size="10" fill="#78350f">Model configurable</text>
+
+  <rect x="600" y="200" width="220" height="100" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="610" y="220" font-weight="bold" fill="#92400e">http</text>
+  <text x="610" y="238" font-size="10" fill="#78350f">Webhook POST request</text>
+  <text x="610" y="253" font-size="10" fill="#78350f">Custom headers</text>
+  <text x="610" y="268" font-size="10" fill="#78350f">allowedEnvVars for secrets</text>
+  <text x="610" y="283" font-size="10" fill="#78350f">SSRF protection</text>
+
+  <rect x="840" y="200" width="220" height="100" rx="6" fill="white" stroke="#f59e0b"/>
+  <text x="850" y="220" font-weight="bold" fill="#92400e">agent</text>
+  <text x="850" y="238" font-size="10" fill="#78350f">Agentic verifier</text>
+  <text x="850" y="253" font-size="10" fill="#78350f">Full Claude agent</text>
+  <text x="850" y="268" font-size="10" fill="#78350f">Tool access, multi-turn</text>
+  <text x="850" y="283" font-size="10" fill="#78350f">Most powerful type</text>
+
+  <!-- Execution Flow (bottom) -->
+  <rect x="30" y="355" width="1040" height="320" rx="8" fill="white" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="550" y="380" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">Hook Execution Pipeline</text>
+
+  <!-- Matcher -->
+  <rect x="60" y="400" width="200" height="60" rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="160" y="425" text-anchor="middle" font-weight="bold" fill="#1e40af">Matcher</text>
+  <text x="160" y="445" text-anchor="middle" font-size="10" fill="#3b82f6">tool_name pattern match</text>
+
+  <line x1="260" y1="430" x2="300" y2="430" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- 3-level matching -->
+  <rect x="300" y="395" width="250" height="75" rx="6" fill="#f3e8ff" stroke="#c084fc"/>
+  <text x="320" y="415" font-weight="bold" fill="#6b21a8">3-Level Match Algorithm</text>
+  <text x="320" y="435" font-size="10" fill="#7c3aed">1. * (wildcard - all tools)</text>
+  <text x="320" y="450" font-size="10" fill="#7c3aed">2. Exact / pipe-separated names</text>
+  <text x="320" y="465" font-size="10" fill="#7c3aed">3. Regex (if starts with ^)</text>
+
+  <line x1="550" y1="430" x2="590" y2="430" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- If condition -->
+  <polygon points="680,400 740,430 680,460 620,430" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="680" y="434" text-anchor="middle" font-size="10" fill="#92400e">if cond?</text>
+
+  <line x1="740" y1="430" x2="790" y2="430" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Execute hooks -->
+  <rect x="790" y="400" width="260" height="60" rx="6" fill="#d1fae5" stroke="#6ee7b7"/>
+  <text x="920" y="425" text-anchor="middle" font-weight="bold" fill="#065f46">Execute Hook Array</text>
+  <text x="920" y="445" text-anchor="middle" font-size="10" fill="#059669">Sequential, first blocker wins</text>
+
+  <!-- Result aggregation -->
+  <line x1="920" y1="460" x2="920" y2="495" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="60" y="495" width="990" height="80" rx="6" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="80" y="518" font-weight="bold" fill="#9a3412">Result Aggregation (priority order):</text>
+
+  <rect x="80" y="530" width="150" height="30" rx="4" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="155" y="550" text-anchor="middle" font-size="11" fill="#991b1b">blockingError</text>
+
+  <text x="240" y="550" fill="#94a3b8" font-size="16">&gt;</text>
+
+  <rect x="260" y="530" width="150" height="30" rx="4" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="335" y="550" text-anchor="middle" font-size="11" fill="#92400e">ask permission</text>
+
+  <text x="420" y="550" fill="#94a3b8" font-size="16">&gt;</text>
+
+  <rect x="440" y="530" width="150" height="30" rx="4" fill="#d1fae5" stroke="#6ee7b7"/>
+  <text x="515" y="550" text-anchor="middle" font-size="11" fill="#065f46">allow</text>
+
+  <text x="600" y="550" fill="#94a3b8" font-size="16">&gt;</text>
+
+  <rect x="620" y="530" width="200" height="30" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="720" y="550" text-anchor="middle" font-size="11" fill="#475569">no decision (passthrough)</text>
+
+  <!-- Key invariant -->
+  <rect x="850" y="530" width="190" height="30" rx="4" fill="#fce7f3" stroke="#ec4899"/>
+  <text x="945" y="550" text-anchor="middle" font-size="10" fill="#9d174d">Hook allow != bypass deny</text>
+
+  <!-- Async hooks note -->
+  <rect x="60" y="590" width="990" height="65" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="80" y="613" font-weight="bold" fill="#3730a3">Async Hooks:</text>
+  <text x="200" y="613" font-size="11" fill="#4338ca">async: true in config OR first line "async" in output -> non-blocking execution</text>
+  <text x="80" y="633" font-size="11" fill="#4338ca">asyncRewake: true -> when async hook completes, model is re-invoked with result</text>
+  <text x="80" y="648" font-size="11" fill="#4338ca">once: true -> hook fires only once per session, then auto-deregisters</text>
+</svg>
